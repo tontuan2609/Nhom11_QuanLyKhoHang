@@ -122,7 +122,8 @@ namespace QuanLyKhoHang.Views
         public void ClearInputs() { txtMaNCC.Clear(); txtTenNCC.Clear(); txtDienThoai.Clear(); txtDiaChi.Clear(); }
         public void SetInputState(bool isEditing)
         {
-            txtMaNCC.Enabled = isEditing && !btnEdit.Enabled; txtTenNCC.Enabled = isEditing; txtDienThoai.Enabled = isEditing; txtDiaChi.Enabled = isEditing;
+            txtMaNCC.Enabled = isEditing
+    && string.IsNullOrWhiteSpace(txtMaNCC.Text);
             btnSave.Enabled = isEditing; btnCancel.Enabled = isEditing; btnAdd.Enabled = !isEditing; btnEdit.Enabled = !isEditing; btnDelete.Enabled = !isEditing;
         }
     }
